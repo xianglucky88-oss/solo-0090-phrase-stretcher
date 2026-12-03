@@ -1,0 +1,224 @@
+{
+  "name": "solo-0090-phrase-stretcher",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "blend",
+      "path": "domain/blend.js"
+    },
+    {
+      "id": "correlation",
+      "path": "domain/correlation.js"
+    },
+    {
+      "id": "envelope",
+      "path": "domain/envelope.js"
+    },
+    {
+      "id": "frame-level",
+      "path": "domain/frame-level.js"
+    },
+    {
+      "id": "limits",
+      "path": "domain/limits.js"
+    },
+    {
+      "id": "mapping",
+      "path": "domain/mapping.js"
+    },
+    {
+      "id": "matrix",
+      "path": "domain/matrix.js"
+    },
+    {
+      "id": "metrics",
+      "path": "domain/metrics.js"
+    },
+    {
+      "id": "pcm",
+      "path": "domain/pcm.js"
+    },
+    {
+      "id": "riff",
+      "path": "domain/riff.js"
+    },
+    {
+      "id": "sample",
+      "path": "domain/sample.js"
+    },
+    {
+      "id": "schedule",
+      "path": "domain/schedule.js"
+    },
+    {
+      "id": "search",
+      "path": "domain/search.js"
+    },
+    {
+      "id": "settings",
+      "path": "domain/settings.js"
+    },
+    {
+      "id": "stretch",
+      "path": "domain/stretch.js"
+    },
+    {
+      "id": "wav-format",
+      "path": "domain/wav-format.js"
+    },
+    {
+      "id": "wav-read",
+      "path": "domain/wav-read.js"
+    },
+    {
+      "id": "wav-write",
+      "path": "domain/wav-write.js"
+    },
+    {
+      "id": "windows",
+      "path": "domain/windows.js"
+    },
+    {
+      "id": "app",
+      "path": "ui/app.js"
+    },
+    {
+      "id": "download",
+      "path": "ui/download.js"
+    },
+    {
+      "id": "elements",
+      "path": "ui/elements.js"
+    },
+    {
+      "id": "file-input",
+      "path": "ui/file-input.js"
+    },
+    {
+      "id": "run-stretch",
+      "path": "ui/run-stretch.js"
+    },
+    {
+      "id": "session",
+      "path": "ui/session.js"
+    },
+    {
+      "id": "stretch-worker",
+      "path": "ui/stretch-worker.js"
+    },
+    {
+      "id": "summary",
+      "path": "ui/summary.js"
+    },
+    {
+      "id": "timeline",
+      "path": "ui/timeline.js"
+    },
+    {
+      "id": "transport",
+      "path": "ui/transport.js"
+    },
+    {
+      "id": "waveform",
+      "path": "ui/waveform.js"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "load",
+      "name": "解码 PCM16",
+      "entry": "ui/app.js",
+      "steps": [
+        "读取内置 WAV 的格式与数据块",
+        "恢复声道、采样率和样本长度"
+      ],
+      "success": "恢复声道、采样率和样本长度",
+      "failure": "拒绝截断块和不支持的音频格式",
+      "verification": "npm run demo",
+      "module_ids": [
+        "riff",
+        "wav-format",
+        "wav-read"
+      ]
+    },
+    {
+      "id": "longer",
+      "name": "目标时长合成",
+      "entry": "ui/app.js",
+      "steps": [
+        "对内置分句改变目标时长",
+        "输出精确目标帧数，保持共同声道位移"
+      ],
+      "success": "输出精确目标帧数，保持共同声道位移",
+      "failure": "倍率越界时返回错误",
+      "verification": "npm run demo",
+      "module_ids": [
+        "settings",
+        "schedule",
+        "stretch",
+        "blend"
+      ]
+    },
+    {
+      "id": "pitch",
+      "name": "波形对齐",
+      "entry": "ui/app.js",
+      "steps": [
+        "对测试音查找并混合相邻窗口",
+        "伸缩后基频仍接近 250 Hz，双轨相位关系保留"
+      ],
+      "success": "伸缩后基频仍接近 250 Hz，双轨相位关系保留",
+      "failure": "空候选或静音时走稳定的计划位移",
+      "verification": "npm run demo",
+      "module_ids": [
+        "correlation",
+        "search",
+        "matrix"
+      ]
+    },
+    {
+      "id": "inspect",
+      "name": "接缝定位",
+      "entry": "ui/app.js",
+      "steps": [
+        "取一个输出帧并检查重叠窗",
+        "列出实际参与合成的源窗和源帧"
+      ],
+      "success": "列出实际参与合成的源窗和源帧",
+      "failure": "越过窗末端的样点不属于该窗",
+      "verification": "npm run demo",
+      "module_ids": [
+        "mapping",
+        "blend",
+        "timeline",
+        "frame-level"
+      ]
+    },
+    {
+      "id": "export",
+      "name": "WAV 交付",
+      "entry": "ui/app.js",
+      "steps": [
+        "对伸缩出的声道样点编码再解码",
+        "以 PCM16 交付并保留声道和帧数"
+      ],
+      "success": "以 PCM16 交付并保留声道和帧数",
+      "failure": "输出量化时限制样本幅度",
+      "verification": "npm run demo",
+      "module_ids": [
+        "wav-write",
+        "pcm",
+        "wav-read"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "解码 PCM16",
+      "目标时长合成",
+      "波形对齐",
+      "接缝定位",
+      "WAV 交付"
+    ]
+  }
+}

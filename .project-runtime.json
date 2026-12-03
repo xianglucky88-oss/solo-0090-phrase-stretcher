@@ -1,0 +1,32 @@
+{
+  "project_shape": "frontend",
+  "language": "JavaScript ES modules",
+  "source_extensions": [
+    ".js"
+  ],
+  "testing": "deferred",
+  "build_command": "npm run build",
+  "run_command": "npm start",
+  "workflow_checks": [
+    {
+      "workflow_id": "load",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "longer",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "pitch",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "inspect",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "export",
+      "command": "npm run demo"
+    }
+  ]
+}
