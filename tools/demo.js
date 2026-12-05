@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { sampleAudio } from '../domain/sample.js';
 import { writeWave } from '../domain/wav-write.js';
 import { readWave } from '../domain/wav-read.js';
@@ -21,6 +22,12 @@ const checks={
   inspect() {const {grains}=result();const active=grainsAt(grains,400);assert(active.length>1);assert(active.every(g=>g.output<=400));return active;},
   export() {const {audio}=result();const out=readWave(writeWave(audio));assert.equal(out.channels[0].length,51840);assert.equal(envelope(out.channels[0],128).length,128);return measure(out);},
   silence() {const item=stretch({rate:8000,channels:[new Float32Array(5000)]},1.2);assert.equal(measure(item.audio).peaks[0],0);assert(item.grains.every(g=>g.score===null));return measure(item.audio);},
+  pauseReview() {
+    const tool=new URL('./pause-acceptance.js',import.meta.url);
+    const run=spawnSync(process.execPath,[tool.pathname],{stdio:'inherit'});
+    assert.equal(run.status,0,'停顿复查验收脚本失败');
+    return '停顿复查三组验收（639/959、400→432 同场、848–910 见证 31 与 879 两处超线）通过';
+  },
 };
 const name=process.argv[2];
 if(name&&!Object.hasOwn(checks,name)) throw new Error('没有该演示');

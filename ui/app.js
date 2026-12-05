@@ -8,7 +8,11 @@ import { updateTransport } from './transport.js';
 import { loadAudio } from './file-input.js';
 import { downloadResult } from './download.js';
 import { requestStretch } from './run-stretch.js';
+import { createPauseReview } from './pause-review.js';
 let session, job=null, revision=0;
+const pauseReview=createPauseReview(ui,{getSession:()=>session});
+pauseReview.bind();
+globalThis.__pauseReview=pauseReview;
 function stop() { job?.cancel(); job=null; }
 function paintOutput() {
   showMetrics(ui,session);
@@ -16,6 +20,7 @@ function paintOutput() {
   updateTransport(ui.outputAudio,session.result?.audio);
   updateTimeline(ui,session.result);
   ui.download.disabled=!session.result;
+  pauseReview.handleSession(session);
 }
 function load(name,audio) {
   session=createSession(name,audio);

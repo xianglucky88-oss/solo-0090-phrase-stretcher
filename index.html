@@ -1,7 +1,14 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>原调伸缩台</title><link rel="stylesheet" href="./style.css"></head>
 <body><main><header><h1>原调伸缩台</h1><div><label>导入 WAV <input id="file" type="file" accept="audio/wav,.wav"></label><button id="sample">内置分句</button></div></header>
-<form id="settings"><label>目标时长倍率 <input id="ratio" type="number" min="0.67" max="1.6" step="0.01" value="1.35" required></label><button>计算接缝</button><button type="button" id="download">下载交付 WAV</button><p id="status" role="status"></p></form>
+<form id="settings"><label>目标时长倍率 <input id="ratio" type="number" min="0.67" max="1.6" step="any" value="1.35" required></label><button>计算接缝</button><button type="button" id="download">下载交付 WAV</button><p id="status" role="status"></p></form>
 <section class="tracks"><article><h2>原录</h2><p id="inputInfo"></p><canvas width="720" height="115" id="sourceWave" aria-label="原录波形"></canvas><audio controls id="sourceAudio"></audio></article><article><h2>交付预听</h2><p id="outputInfo"></p><canvas width="720" height="115" id="outputWave" aria-label="交付波形"></canvas><audio controls id="outputAudio"></audio></article></section>
 <section class="evidence"><h2>接缝位置</h2><label>交付帧 <input id="frame" type="range" min="0" value="0"></label><output id="position"></output><ul id="grains"></ul></section>
+<section class="pause-review" id="pauseReviewSection"><h2>停顿复查</h2>
+<form id="pauseForm" class="pause-settings"><label>安静码值上限 <input id="quietCeiling" type="number" min="0" max="32767" step="1" value="0"></label><label>最短停顿 <input id="minPause" type="number" min="1" step="1" value="1"> 帧</label><label>原录最多跨 <input id="maxSkip" type="number" min="0" step="1" value="0"> 帧</label><button type="submit">复查停顿</button><p id="pauseStatus" role="status"></p></form>
+<canvas id="pauseMap" width="1120" height="150" aria-label="停顿与校听时间轴"></canvas>
+<div class="probe"><label>点查成品帧 <input id="probeFrame" type="number" min="0" step="1" value="0"></label><input id="probeRange" type="range" min="0" max="0" value="0" aria-label="点查帧滑杆"><div id="probeInfo"></div></div>
+<div id="pauseList" class="pause-list"></div>
+<section class="session-plan"><h3>源声校听场</h3><div class="session-actions"><button type="button" id="planSession">重新安排整场</button><button type="button" id="playSessionAll">按成品时序校听源录</button><button type="button" id="stopSession" class="ghost">停止</button><span id="sessionSummary"></span></div><ul id="sessionList" class="session-list"></ul></section>
+</section>
 </main><script type="module" src="./ui/app.js"></script></body></html>

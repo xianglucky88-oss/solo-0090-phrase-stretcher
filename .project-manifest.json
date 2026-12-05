@@ -39,6 +39,10 @@
       "path": "domain/pcm.js"
     },
     {
+      "id": "pause-review",
+      "path": "domain/pause-review.js"
+    },
+    {
       "id": "riff",
       "path": "domain/riff.js"
     },
@@ -93,6 +97,14 @@
     {
       "id": "file-input",
       "path": "ui/file-input.js"
+    },
+    {
+      "id": "pause-map",
+      "path": "ui/pause-map.js"
+    },
+    {
+      "id": "pause-review-ui",
+      "path": "ui/pause-review.js"
     },
     {
       "id": "run-stretch",
@@ -209,6 +221,24 @@
         "wav-write",
         "pcm",
         "wav-read"
+      ]
+    },
+    {
+      "id": "pause-review",
+      "name": "停顿复查",
+      "entry": "ui/app.js",
+      "steps": [
+        "按安静码值上限、最短停顿帧数与 PCM16 码值扫描成品连续安静段，头尾计入",
+        "依据实际合成窗建立成品帧到安静源帧的证据对，求带跳接额度的最长见证并标注超线混入帧",
+        "勾选停顿或圈选区段，全局分配不重复、按序向前的源录见证，排成源声校听场"
+      ],
+      "success": "960 全零缩至 959 无跳接最长 639、跨一帧全 959；伸至 1120 圈选 464/496 同场分别分配原录 400/432；尖峰场景 848–910 为 63 帧停顿且最长见证 31，第 879 帧点查见两处超线源声",
+      "failure": "门槛非法或缺少成品时提示错误；重设门槛或圈选不改成品；无证据或争用分别标注",
+      "verification": "npm run pause",
+      "module_ids": [
+        "pause-review",
+        "pause-map",
+        "pause-review-ui"
       ]
     }
   ],

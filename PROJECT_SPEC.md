@@ -19,3 +19,4 @@
 | 波形对齐 | 伸缩后基频仍接近 250 Hz，双轨相位关系保留 | 空候选或静音时走稳定的计划位移 | `domain/correlation.js`、`domain/search.js`、`domain/matrix.js` |
 | 接缝定位 | 列出实际参与合成的源窗和源帧 | 越过窗末端的样点不属于该窗 | `domain/mapping.js`、`domain/blend.js`、`ui/timeline.js`、`domain/frame-level.js` |
 | WAV 交付 | 以 PCM16 交付并保留声道和帧数 | 输出量化时限制样本幅度 | `domain/wav-write.js`、`domain/pcm.js`、`domain/wav-read.js` |
+| 停顿复查 | 按 PCM16 码值与三门槛扫描成品安静段，依据实际合成窗求最长可回原录见证，标注混入超线源声的帧，并把多个圈选区全局安排成按成品时序的源声校听场 | 门槛非法或缺少成品时返回错误；重设门槛或圈选不改动成品 | `domain/pause-review.js`、`ui/pause-review.js`、`ui/pause-map.js`、`tools/pause-acceptance.js` |
