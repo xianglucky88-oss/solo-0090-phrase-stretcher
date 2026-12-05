@@ -8,6 +8,7 @@ import { updateTransport } from './transport.js';
 import { loadAudio } from './file-input.js';
 import { downloadResult } from './download.js';
 import { requestStretch } from './run-stretch.js';
+import { setResonanceAudio } from './resonance-view.js';
 let session, job=null, revision=0;
 function stop() { job?.cancel(); job=null; }
 function paintOutput() {
@@ -22,6 +23,7 @@ function load(name,audio) {
   ui.status.textContent='';
   drawWave(ui.sourceWave,audio,'#a5efdb');
   updateTransport(ui.sourceAudio,audio);
+  setResonanceAudio(audio);
   paintOutput();
 }
 ui.sample.onclick=()=>{ revision++; stop(); load('内置分句',sampleAudio()); };

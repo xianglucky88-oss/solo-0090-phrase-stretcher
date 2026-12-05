@@ -19,6 +19,14 @@
       "path": "domain/frame-level.js"
     },
     {
+      "id": "fraction",
+      "path": "domain/fraction.js"
+    },
+    {
+      "id": "resonance",
+      "path": "domain/resonance.js"
+    },
+    {
       "id": "limits",
       "path": "domain/limits.js"
     },
@@ -97,6 +105,18 @@
     {
       "id": "run-stretch",
       "path": "ui/run-stretch.js"
+    },
+    {
+      "id": "run-resonance",
+      "path": "ui/run-resonance.js"
+    },
+    {
+      "id": "resonance-worker",
+      "path": "ui/resonance-worker.js"
+    },
+    {
+      "id": "resonance-view",
+      "path": "ui/resonance-view.js"
     },
     {
       "id": "session",
@@ -210,6 +230,27 @@
         "pcm",
         "wav-read"
       ]
+    },
+    {
+      "id": "resonance",
+      "name": "拨弦余振交件",
+      "entry": "ui/app.js",
+      "steps": [
+        "圈出到文件末帧的尾段并设定拟合误差、衰减限、追加帧数和收声上限",
+        "枚举周期并用区间 DP 求各圈整数幅度档，续出圈最早收声"
+      ],
+      "success": "原录逐码保留，在允许长度内最早收声并列出周期与各圈档位",
+      "failure": "无合格解释或无法按时收声时分别报告并保留上一次成品",
+      "verification": "npm run demo:resonance",
+      "module_ids": [
+        "fraction",
+        "resonance",
+        "pcm",
+        "wav-write",
+        "run-resonance",
+        "resonance-worker",
+        "resonance-view"
+      ]
     }
   ],
   "complexity": {
@@ -218,7 +259,8 @@
       "目标时长合成",
       "波形对齐",
       "接缝定位",
-      "WAV 交付"
+      "WAV 交付",
+      "拨弦余振档位区间 DP 与最早收声"
     ]
   }
 }

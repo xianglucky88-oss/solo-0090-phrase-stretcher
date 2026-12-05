@@ -1,7 +1,24 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>原调伸缩台</title><link rel="stylesheet" href="./style.css"></head>
-<body><main><header><h1>原调伸缩台</h1><div><label>导入 WAV <input id="file" type="file" accept="audio/wav,.wav"></label><button id="sample">内置分句</button></div></header>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">原调伸缩台</title><link rel="stylesheet" href="./style.css"></head>
+<body><main><header><h1>节拍延展台</h1><div><label>导入 WAV <input id="file" type="file" accept="audio/wav,.wav"></label><button id="sample">内置分句</button></div></header>
 <form id="settings"><label>目标时长倍率 <input id="ratio" type="number" min="0.67" max="1.6" step="0.01" value="1.35" required></label><button>计算接缝</button><button type="button" id="download">下载交付 WAV</button><p id="status" role="status"></p></form>
-<section class="tracks"><article><h2>原录</h2><p id="inputInfo"></p><canvas width="720" height="115" id="sourceWave" aria-label="原录波形"></canvas><audio controls id="sourceAudio"></audio></article><article><h2>交付预听</h2><p id="outputInfo"></p><canvas width="720" height="115" id="outputWave" aria-label="交付波形"></canvas><audio controls id="outputAudio"></audio></article></section>
+<section class="tracks"><article><h2>原录</h2><p id="inputInfo"></p><canvas width="720" height="115" id="sourceWave" aria-label="原录波形"></canvas><audio controls id="sourceAudio"></audio></article><article><h2>普通伸缩交付预听</h2><p id="outputInfo"></p><canvas width="720" height="115" id="outputWave" aria-label="交付波形"></canvas><audio controls id="outputAudio"></audio></article></section>
 <section class="evidence"><h2>接缝位置</h2><label>交付帧 <input id="frame" type="range" min="0" value="0"></label><output id="position"></output><ul id="grains"></ul></section>
+<section class="resonance"><h2>拨弦余振交件</h2>
+<form id="resForm">
+  <label>尾段起点帧 <input id="resTail" type="number" min="0" step="1" value="936" required></label>
+  <label>每码最大拟合误差 <input id="resError" type="number" min="0" step="1" value="0" required></label>
+  <label>衰减下限（1/8–7/8） <input id="resLower" type="text" inputmode="decimal" value="1/4" required></label>
+  <label>衰减上限（1/8–7/8） <input id="resUpper" type="text" inputmode="decimal" value="1/2" required></label>
+  <label>最少追加帧 <input id="resMinAppend" type="number" min="1" step="1" value="12" required></label>
+  <label>最多追加帧 <input id="resMaxAppend" type="number" min="1" step="1" value="31" required></label>
+  <label>收声绝对码值上限 <input id="resStop" type="number" min="0" step="1" value="4" required></label>
+  <button>续出余振</button><button type="button" id="resDownload" disabled>下载余振 WAV</button>
+</form>
+<p id="resStatus" role="status"></p>
+<p id="resInfo"></p>
+<canvas width="720" height="115" id="resWave" aria-label="余振成品波形"></canvas>
+<audio controls id="resAudio"></audio>
+<ul id="resLevels"></ul>
+</section>
 </main><script type="module" src="./ui/app.js"></script></body></html>
