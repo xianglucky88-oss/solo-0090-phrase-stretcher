@@ -8,6 +8,7 @@ import { updateTransport } from './transport.js';
 import { loadAudio } from './file-input.js';
 import { downloadResult } from './download.js';
 import { requestStretch } from './run-stretch.js';
+import './common-ui.js';
 let session, job=null, revision=0;
 function stop() { job?.cancel(); job=null; }
 function paintOutput() {

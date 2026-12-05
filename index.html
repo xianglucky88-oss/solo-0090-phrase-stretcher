@@ -1,6 +1,20 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>原调伸缩台</title><link rel="stylesheet" href="./style.css"></head>
 <body><main><header><h1>原调伸缩台</h1><div><label>导入 WAV <input id="file" type="file" accept="audio/wav,.wav"></label><button id="sample">内置分句</button></div></header>
+<section id="commonEntry" class="common-entry" aria-labelledby="commonEntryTitle">
+  <h2 id="commonEntryTitle">共同伸缩入口 · 2–4 组同期录音</h2>
+  <p>一次选择两至四个采样率、帧数相同的双声道 PCM16 WAV。每组左声道是对缝参考，右声道是交件节目；每组分别导出单声道 WAV，参考声不会进入成品。</p>
+  <div class="common-controls">
+    <label class="common-file-label">选择多组 WAV<input id="commonFiles" type="file" accept="audio/wav,.wav" multiple></label>
+    <label>成品窗数（2–24）<input id="commonWindows" type="number" min="2" max="24" step="1" value="3" required></label>
+    <button id="commonRun" type="button" disabled>计算共同路径</button>
+  </div>
+  <p id="commonStatus" class="common-status" role="status"></p>
+  <div id="commonGroups" class="common-group-grid" aria-label="已载入组别试听"></div>
+  <div id="commonStartEditor" class="start-editor" aria-label="内窗候选起点"></div>
+  <div id="commonResults" class="common-results" aria-live="polite"></div>
+</section>
+<h2 class="legacy-heading">旧单文件入口</h2>
 <form id="settings"><label>目标时长倍率 <input id="ratio" type="number" min="0.67" max="1.6" step="0.01" value="1.35" required></label><button>计算接缝</button><button type="button" id="download">下载交付 WAV</button><p id="status" role="status"></p></form>
 <section class="tracks"><article><h2>原录</h2><p id="inputInfo"></p><canvas width="720" height="115" id="sourceWave" aria-label="原录波形"></canvas><audio controls id="sourceAudio"></audio></article><article><h2>交付预听</h2><p id="outputInfo"></p><canvas width="720" height="115" id="outputWave" aria-label="交付波形"></canvas><audio controls id="outputAudio"></audio></article></section>
 <section class="evidence"><h2>接缝位置</h2><label>交付帧 <input id="frame" type="range" min="0" value="0"></label><output id="position"></output><ul id="grains"></ul></section>

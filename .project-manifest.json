@@ -7,6 +7,10 @@
       "path": "domain/blend.js"
     },
     {
+      "id": "common-stretch",
+      "path": "domain/common-stretch.js"
+    },
+    {
       "id": "correlation",
       "path": "domain/correlation.js"
     },
@@ -83,6 +87,14 @@
       "path": "ui/app.js"
     },
     {
+      "id": "common-ui",
+      "path": "ui/common-ui.js"
+    },
+    {
+      "id": "common-worker",
+      "path": "ui/common-worker.js"
+    },
+    {
       "id": "download",
       "path": "ui/download.js"
     },
@@ -93,6 +105,10 @@
     {
       "id": "file-input",
       "path": "ui/file-input.js"
+    },
+    {
+      "id": "run-common",
+      "path": "ui/run-common.js"
     },
     {
       "id": "run-stretch",
@@ -210,6 +226,27 @@
         "pcm",
         "wav-read"
       ]
+    },
+    {
+      "id": "common-ensemble",
+      "name": "多组共同伸缩",
+      "entry": "ui/common-ui.js",
+      "steps": [
+        "一次载入 2–4 组同规格双声道 WAV",
+        "为内窗提供 1–9 个合法整数起点并选择全局瓶颈路径",
+        "每组参考参与选路，各组节目独立合成单声道 WAV"
+      ],
+      "success": "两份 8000 Hz/960 帧样例选择 0、480、640，640 帧成品第 240 帧为 1082 和 1176",
+      "failure": "越界起点拒绝；无完整路径时保留上次成品且不输出部分交件",
+      "verification": "npm run common",
+      "module_ids": [
+        "common-stretch",
+        "common-ui",
+        "common-worker",
+        "run-common",
+        "wav-read",
+        "wav-write"
+      ]
     }
   ],
   "complexity": {
@@ -218,7 +255,9 @@
       "目标时长合成",
       "波形对齐",
       "接缝定位",
-      "WAV 交付"
+      "WAV 交付",
+      "多组参考瓶颈选路",
+      "分组电平补偿合成"
     ]
   }
 }

@@ -9,6 +9,9 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "demo": "node tools/demo.js"
+    "demo": "node tools/demo.js",
+    "test": "npm run demo && npm run common",
+    "common": "node tools/common-demo.js",
+    "common:cli": "node tools/common-stretch.js"
   }
 }
