@@ -1,0 +1,10 @@
+{
+  "source": "source.wav",
+  "bed": "bed.wav",
+  "marksFile": "marks.json",
+  "output": "out/final.wav",
+  "report": "out/report.json",
+  "ratio": 1.25,
+  "keepWeightRatio": 0.5,
+  "seamLimit": 8000
+}

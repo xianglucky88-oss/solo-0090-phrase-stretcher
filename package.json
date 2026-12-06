@@ -9,6 +9,10 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "demo": "node tools/demo.js"
+    "demo": "node tools/demo.js",
+    "test": "node tools/redact-selftest.js && node --test",
+    "redact:test": "node tools/redact-selftest.js",
+    "redact": "node tools/redact.js",
+    "example": "node tools/make-redaction-example.js"
   }
 }

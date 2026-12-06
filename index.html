@@ -4,4 +4,26 @@
 <form id="settings"><label>目标时长倍率 <input id="ratio" type="number" min="0.67" max="1.6" step="0.01" value="1.35" required></label><button>计算接缝</button><button type="button" id="download">下载交付 WAV</button><p id="status" role="status"></p></form>
 <section class="tracks"><article><h2>原录</h2><p id="inputInfo"></p><canvas width="720" height="115" id="sourceWave" aria-label="原录波形"></canvas><audio controls id="sourceAudio"></audio></article><article><h2>交付预听</h2><p id="outputInfo"></p><canvas width="720" height="115" id="outputWave" aria-label="交付波形"></canvas><audio controls id="outputAudio"></audio></article></section>
 <section class="evidence"><h2>接缝位置</h2><label>交付帧 <input id="frame" type="range" min="0" value="0"></label><output id="position"></output><ul id="grains"></ul></section>
+<section class="redact"><h2>姓名区间消名与底音修复</h2>
+  <p class="redact-hint">按原伸缩设定先算正常成品，再按每个成品帧实际叠入的源帧与权重处置：未受影响帧保留正常码值；权重达标帧只用剩余源声按原相对权重重合成；其余连续段用同采样率双声道底音替换，并在接缝码值差上限内做全局最优互不重叠分配。</p>
+  <div class="redact-grid">
+    <label>环境底音 WAV <input id="bedFile" type="file" accept="audio/wav,.wav"></label>
+    <label>剩余权重比例 <input id="keepRatio" type="number" min="0" max="1" step="0.01" value="0.5"></label>
+    <label>接缝码值差上限 <input id="seamLimit" type="number" min="0" step="1" value="2000"></label>
+  </div>
+  <label class="marks-label">原录标记样帧区间（半开 [起,止)，每行一个；# 后注释；也接受 [1200,1800] 写法）
+    <textarea id="marksText" rows="3" spellcheck="false" placeholder="例如：&#10;1200-1800&#10;4200-4700 # 姓名"></textarea>
+    <span class="marks-file-row">或导入标记 JSON（<code>{"marks":[[起,止],…]}</code>）<input id="marksFile" type="file" accept=".json,application/json"></span>
+  </label>
+  <div class="redact-actions">
+    <button id="redactPrecheck" type="button">预检分配</button>
+    <button id="redactRun" type="button">生成消名成品</button>
+    <button id="reportDownload" type="button" disabled>下载复查报告</button>
+    <p id="redactStatus" role="status"></p>
+  </div>
+  <div class="strip-wrap"><canvas id="regionStrip" width="720" height="40" aria-label="成品处置分区条"></canvas>
+    <div class="legend"><span><i class="dot dot-keep"></i>原样保留</span><span><i class="dot dot-resynth"></i>剩余源声重合成</span><span><i class="dot dot-bed"></i>底音替换</span></div>
+  </div>
+  <ul id="regionList" class="region-list"></ul>
+</section>
 </main><script type="module" src="./ui/app.js"></script></body></html>

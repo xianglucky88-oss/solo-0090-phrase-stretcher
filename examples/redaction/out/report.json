@@ -1,0 +1,269 @@
+{
+  "format": "phrase-stretcher-redaction/1",
+  "released": true,
+  "rate": 16000,
+  "sourceFrames": 48000,
+  "targetFrames": 60000,
+  "targetSeconds": 3.75,
+  "ratio": 1.25,
+  "bypass": false,
+  "parameters": {
+    "keepWeightRatio": 0.5,
+    "seamLimit": 8000
+  },
+  "marks": [
+    {
+      "start": 14000,
+      "end": 14900,
+      "startTc": "00:00.875",
+      "endTc": "00:00.931"
+    },
+    {
+      "start": 30000,
+      "end": 30900,
+      "startTc": "00:01.875",
+      "endTc": "00:01.931"
+    }
+  ],
+  "categoryCounts": {
+    "keep": 57577,
+    "resynth": 204,
+    "bed": 2219
+  },
+  "regions": {
+    "keep": [
+      {
+        "category": "keep",
+        "start": 0,
+        "end": 17437,
+        "length": 17437,
+        "startSeconds": 0,
+        "endSeconds": 1.0898125,
+        "startTc": "00:00.000",
+        "endTc": "00:01.090"
+      },
+      {
+        "category": "keep",
+        "start": 18507,
+        "end": 18560,
+        "length": 53,
+        "startSeconds": 1.1566875,
+        "endSeconds": 1.16,
+        "startTc": "00:01.157",
+        "endTc": "00:01.160"
+      },
+      {
+        "category": "keep",
+        "start": 18652,
+        "end": 37312,
+        "length": 18660,
+        "startSeconds": 1.16575,
+        "endSeconds": 2.332,
+        "startTc": "00:01.166",
+        "endTc": "00:02.332"
+      },
+      {
+        "category": "keep",
+        "start": 38566,
+        "end": 38720,
+        "length": 154,
+        "startSeconds": 2.410375,
+        "endSeconds": 2.42,
+        "startTc": "00:02.410",
+        "endTc": "00:02.420"
+      },
+      {
+        "category": "keep",
+        "start": 38727,
+        "end": 60000,
+        "length": 21273,
+        "startSeconds": 2.4204375,
+        "endSeconds": 3.75,
+        "startTc": "00:02.420",
+        "endTc": "00:03.750"
+      }
+    ],
+    "resynth": [
+      {
+        "category": "resynth",
+        "start": 18560,
+        "end": 18652,
+        "length": 92,
+        "startSeconds": 1.16,
+        "endSeconds": 1.16575,
+        "startTc": "00:01.160",
+        "endTc": "00:01.166"
+      },
+      {
+        "category": "resynth",
+        "start": 37312,
+        "end": 37385,
+        "length": 73,
+        "startSeconds": 2.332,
+        "endSeconds": 2.3365625,
+        "startTc": "00:02.332",
+        "endTc": "00:02.337"
+      },
+      {
+        "category": "resynth",
+        "start": 38528,
+        "end": 38560,
+        "length": 32,
+        "startSeconds": 2.408,
+        "endSeconds": 2.41,
+        "startTc": "00:02.408",
+        "endTc": "00:02.410"
+      },
+      {
+        "category": "resynth",
+        "start": 38720,
+        "end": 38727,
+        "length": 7,
+        "startSeconds": 2.42,
+        "endSeconds": 2.4204375,
+        "startTc": "00:02.420",
+        "endTc": "00:02.420"
+      }
+    ],
+    "bed": [
+      {
+        "category": "bed",
+        "start": 17437,
+        "end": 18507,
+        "length": 1070,
+        "startSeconds": 1.0898125,
+        "endSeconds": 1.1566875,
+        "startTc": "00:01.090",
+        "endTc": "00:01.157",
+        "segmentId": 0,
+        "bedStart": 22214,
+        "bedEnd": 23284,
+        "bedStartTc": "00:01.388",
+        "bedEndTc": "00:01.455",
+        "seamSse": 30826380,
+        "seams": {
+          "left": [
+            {
+              "channel": 1,
+              "delta": -3912
+            },
+            {
+              "channel": 2,
+              "delta": 3914
+            }
+          ],
+          "right": [
+            {
+              "channel": 1,
+              "delta": 274
+            },
+            {
+              "channel": 2,
+              "delta": 358
+            }
+          ]
+        }
+      },
+      {
+        "category": "bed",
+        "start": 37385,
+        "end": 38528,
+        "length": 1143,
+        "startSeconds": 2.3365625,
+        "endSeconds": 2.408,
+        "startTc": "00:02.337",
+        "endTc": "00:02.408",
+        "segmentId": 1,
+        "bedStart": 24253,
+        "bedEnd": 25396,
+        "bedStartTc": "00:01.516",
+        "bedEndTc": "00:01.587",
+        "seamSse": 80760628,
+        "seams": {
+          "left": [
+            {
+              "channel": 1,
+              "delta": -6038
+            },
+            {
+              "channel": 2,
+              "delta": 6656
+            }
+          ],
+          "right": [
+            {
+              "channel": 1,
+              "delta": -8
+            },
+            {
+              "channel": 2,
+              "delta": 28
+            }
+          ]
+        }
+      },
+      {
+        "category": "bed",
+        "start": 38560,
+        "end": 38566,
+        "length": 6,
+        "startSeconds": 2.41,
+        "endSeconds": 2.410375,
+        "startTc": "00:02.410",
+        "endTc": "00:02.410",
+        "segmentId": 2,
+        "bedStart": 6159,
+        "bedEnd": 6165,
+        "bedStartTc": "00:00.385",
+        "bedEndTc": "00:00.385",
+        "seamSse": 8934,
+        "seams": {
+          "left": [
+            {
+              "channel": 1,
+              "delta": 28
+            },
+            {
+              "channel": 2,
+              "delta": -62
+            }
+          ],
+          "right": [
+            {
+              "channel": 1,
+              "delta": 9
+            },
+            {
+              "channel": 2,
+              "delta": 65
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "bedUsage": [
+    {
+      "segmentId": 2,
+      "bedStart": 6159,
+      "bedEnd": 6165
+    },
+    {
+      "segmentId": 0,
+      "bedStart": 22214,
+      "bedEnd": 23284
+    },
+    {
+      "segmentId": 1,
+      "bedStart": 24253,
+      "bedEnd": 25396
+    }
+  ],
+  "seamSse": 111595942,
+  "solverNodes": 75729,
+  "verification": {
+    "passed": true,
+    "errors": [],
+    "seamSse": 111595942
+  }
+}

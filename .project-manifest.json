@@ -79,6 +79,22 @@
       "path": "domain/windows.js"
     },
     {
+      "id": "frame-evidence",
+      "path": "domain/frame-evidence.js"
+    },
+    {
+      "id": "marks",
+      "path": "domain/marks.js"
+    },
+    {
+      "id": "bed-assign",
+      "path": "domain/bed-assign.js"
+    },
+    {
+      "id": "redaction",
+      "path": "domain/redaction.js"
+    },
+    {
       "id": "app",
       "path": "ui/app.js"
     },
@@ -121,6 +137,10 @@
     {
       "id": "waveform",
       "path": "ui/waveform.js"
+    },
+    {
+      "id": "redact-panel",
+      "path": "ui/redact-panel.js"
     }
   ],
   "workflows": [
@@ -209,6 +229,30 @@
         "wav-write",
         "pcm",
         "wav-read"
+      ]
+    },
+    {
+      "id": "redaction",
+      "name": "姓名区间消名与底音修复",
+      "entry": "tools/redact.js",
+      "steps": [
+        "按原伸缩设定计算正常成品并重建每帧实际源样帧与权重证据",
+        "标记帧非零权重即判受影响；达标帧按剩余源相对权重重合成",
+        "其余连续段在接缝码值差上限内分配互不重叠底音并最小化平方和",
+        "预检区分底音无处可接与底音区间冲突，失败不放行"
+      ],
+      "success": "输出同长 PCM16 成品与三类位置复查报告，自检与暴力最优对照通过",
+      "failure": "BED_NO_PLACEMENT（退出码 3）或 BED_OVERLAP_CONFLICT（退出码 4），不写出成品",
+      "verification": "npm test",
+      "module_ids": [
+        "redaction",
+        "frame-evidence",
+        "marks",
+        "bed-assign",
+        "stretch",
+        "wav-read",
+        "wav-write",
+        "redact-panel"
       ]
     }
   ],

@@ -8,6 +8,7 @@ import { updateTransport } from './transport.js';
 import { loadAudio } from './file-input.js';
 import { downloadResult } from './download.js';
 import { requestStretch } from './run-stretch.js';
+import { initRedaction } from './redact-panel.js';
 let session, job=null, revision=0;
 function stop() { job?.cancel(); job=null; }
 function paintOutput() {
@@ -54,4 +55,13 @@ ui.frame.oninput=()=>showFrame(ui,session.result);
 ui.download.onclick=()=>downloadResult(session.result.audio);
 ui.sourceAudio.onplay=()=>ui.outputAudio.pause();
 ui.outputAudio.onplay=()=>ui.sourceAudio.pause();
+initRedaction(ui, {
+  getSource: () => session.audio,
+  getRatio: () => ui.ratio.valueAsNumber,
+  onProduct: product => {
+    session = withResult(session, product);
+    paintOutput();
+    ui.status.textContent = '消名成品已替换交付预听与下载（同长 PCM16）';
+  },
+});
 load('内置分句',sampleAudio());
