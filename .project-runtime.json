@@ -27,6 +27,10 @@
     {
       "workflow_id": "export",
       "command": "npm run demo"
+    },
+    {
+      "workflow_id": "streaming",
+      "command": "npm run stream-demo"
     }
   ]
 }

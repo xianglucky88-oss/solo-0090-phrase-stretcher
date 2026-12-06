@@ -63,6 +63,18 @@
       "path": "domain/stretch.js"
     },
     {
+      "id": "streaming-stretch",
+      "path": "domain/streaming-stretch.js"
+    },
+    {
+      "id": "streaming-session",
+      "path": "domain/streaming-session.js"
+    },
+    {
+      "id": "wav-stream",
+      "path": "domain/wav-stream.js"
+    },
+    {
       "id": "wav-format",
       "path": "domain/wav-format.js"
     },
@@ -210,6 +222,25 @@
         "pcm",
         "wav-read"
       ]
+    },
+    {
+      "id": "streaming",
+      "name": "分段送录",
+      "entry": "tools/stream-demo.js",
+      "steps": [
+        "分段提交源 PCM，边送边产出连续成品与点查来源",
+        "背压暂停后恢复送料，同一接收流拼出最终 WAV"
+      ],
+      "success": "两种送件节奏同得 1632 与 7200 帧，前缀不撤回，留存不超六窗",
+      "failure": "额度吃紧时明确暂停且不丢弃已确认素材",
+      "verification": "npm run stream-demo",
+      "module_ids": [
+        "streaming-stretch",
+        "streaming-session",
+        "wav-stream",
+        "search",
+        "windows"
+      ]
     }
   ],
   "complexity": {
@@ -218,7 +249,8 @@
       "目标时长合成",
       "波形对齐",
       "接缝定位",
-      "WAV 交付"
+      "WAV 交付",
+      "分段送录与背压"
     ]
   }
 }
