@@ -4,4 +4,10 @@
 <form id="settings"><label>目标时长倍率 <input id="ratio" type="number" min="0.67" max="1.6" step="0.01" value="1.35" required></label><button>计算接缝</button><button type="button" id="download">下载交付 WAV</button><p id="status" role="status"></p></form>
 <section class="tracks"><article><h2>原录</h2><p id="inputInfo"></p><canvas width="720" height="115" id="sourceWave" aria-label="原录波形"></canvas><audio controls id="sourceAudio"></audio></article><article><h2>交付预听</h2><p id="outputInfo"></p><canvas width="720" height="115" id="outputWave" aria-label="交付波形"></canvas><audio controls id="outputAudio"></audio></article></section>
 <section class="evidence"><h2>接缝位置</h2><label>交付帧 <input id="frame" type="range" min="0" value="0"></label><output id="position"></output><ul id="grains"></ul></section>
+<section class="delivery"><h2>接收预检与保峰交付</h2>
+<div class="delivery-actions"><button type="button" id="precheck">接收预检</button><button type="button" id="peakDeliver">保峰交付</button><button type="button" id="downloadSafe" disabled>下载保峰 WAV</button></div>
+<p id="deliveryStatus" role="status"></p>
+<details><summary>交付计划（帧界、衰减档、保护帧、最大档差）</summary><textarea id="planText" rows="8"></textarea></details>
+<ul id="conflictList"></ul>
+</section>
 </main><script type="module" src="./ui/app.js"></script></body></html>

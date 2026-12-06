@@ -1,0 +1,11 @@
+{
+  "maxStepDelta": 0,
+  "segments": [
+    {
+      "start": 0,
+      "end": 3,
+      "factors": [0.7],
+      "protectedFrames": [0, 1, 2, 3]
+    }
+  ]
+}

@@ -24,3 +24,14 @@ npm run demo
 ```
 
 演示以小规模素材验证领域流程与错误处理。专用测试套件留待后续开发。更多规则和入口见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
+
+## 接收预检与保峰交付
+
+工作台内置接收预检（主帧码 + 相邻主帧 1/4、1/2、3/4 处的三次插值峰，边界外侧缺帧重复最近端点）和保峰交付（在至多 64 帧的待调段内选衰减档与整数码，满足最大档差并最小化平方误差；不可行时保留原成品并列出冲突帧段）。也可在命令行使用：
+
+```sh
+node tools/delivery-cli.js precheck 输入.wav
+node tools/delivery-cli.js deliver 输入.wav 计划.json [输出.wav]
+```
+
+计划 JSON 形如 `{"maxStepDelta":1,"segments":[{"start":0,"end":3,"factors":[0.95,0.85],"protectedFrames":[3]}]}`，档 0 恒为原电平，每段最多再加六个衰减档。

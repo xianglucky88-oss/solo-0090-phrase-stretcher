@@ -19,6 +19,22 @@
       "path": "domain/frame-level.js"
     },
     {
+      "id": "int-pcm",
+      "path": "domain/int-pcm.js"
+    },
+    {
+      "id": "receiver-check",
+      "path": "domain/receiver-check.js"
+    },
+    {
+      "id": "peak-delivery",
+      "path": "domain/peak-delivery.js"
+    },
+    {
+      "id": "delivery",
+      "path": "domain/delivery.js"
+    },
+    {
       "id": "limits",
       "path": "domain/limits.js"
     },
@@ -105,6 +121,18 @@
     {
       "id": "stretch-worker",
       "path": "ui/stretch-worker.js"
+    },
+    {
+      "id": "delivery-worker",
+      "path": "ui/delivery-worker.js"
+    },
+    {
+      "id": "run-delivery",
+      "path": "ui/run-delivery.js"
+    },
+    {
+      "id": "delivery-ui",
+      "path": "ui/delivery.js"
     },
     {
       "id": "summary",
@@ -209,6 +237,24 @@
         "wav-write",
         "pcm",
         "wav-read"
+      ]
+    },
+    {
+      "id": "peak-safe",
+      "name": "接收预检与保峰交付",
+      "entry": "ui/app.js",
+      "steps": [
+        "按接收端三次中间峰规则预检整数 PCM16 码",
+        "在待调段内选衰减档与整数码，最小化平方误差并满足档差与峰限"
+      ],
+      "success": "用写入 WAV 的码验收通过，不可行时保留原成品并列出冲突帧段",
+      "failure": "计划越界或现有限定下无解时返回错误与冲突帧段",
+      "verification": "node .work/scripts/delivery-test.mjs",
+      "module_ids": [
+        "int-pcm",
+        "receiver-check",
+        "peak-delivery",
+        "delivery"
       ]
     }
   ],
