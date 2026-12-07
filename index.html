@@ -4,4 +4,17 @@
 <form id="settings"><label>目标时长倍率 <input id="ratio" type="number" min="0.67" max="1.6" step="0.01" value="1.35" required></label><button>计算接缝</button><button type="button" id="download">下载交付 WAV</button><p id="status" role="status"></p></form>
 <section class="tracks"><article><h2>原录</h2><p id="inputInfo"></p><canvas width="720" height="115" id="sourceWave" aria-label="原录波形"></canvas><audio controls id="sourceAudio"></audio></article><article><h2>交付预听</h2><p id="outputInfo"></p><canvas width="720" height="115" id="outputWave" aria-label="交付波形"></canvas><audio controls id="outputAudio"></audio></article></section>
 <section class="evidence"><h2>接缝位置</h2><label>交付帧 <input id="frame" type="range" min="0" value="0"></label><output id="position"></output><ul id="grains"></ul></section>
+<section class="retake"><h2>补录工作台</h2>
+<p class="hint">在原录两侧分别标出缺口，另给两份录音的对应时刻做对拍。见证段指缺口前后都完好的原录区间；补录只写进标出的缺口内，保留帧逐样值不动。</p>
+<form id="repairForm">
+<label>备份 WAV <input id="backupFile" type="file" accept="audio/wav,.wav"></label>
+<button type="button" id="repairSample">含缺口示例</button>
+<button type="button" id="repairDownload">下载补录 WAV</button>
+<p id="repairStatus" role="status"></p>
+<div class="pairs"><label>对拍标记<textarea id="markList" rows="5" placeholder="原录时刻 备份时刻（秒），每行一个"></textarea></label><label>原录缺口<textarea id="gapList" rows="5" placeholder="声道 起始帧 结束帧，每行一个"></textarea></label></div>
+<div class="tolerances"><label>见证误差范围 <input id="witnessTolerance" type="number" min="0" step="0.0001" value="0.002"></label><label>交件误差 <input id="deliveryTolerance" type="number" min="0" step="0.0001" value="0.002"></label><label>最大相邻样值差 <input id="maxStep" type="number" min="0" step="0.001" value="0.5"></label></div>
+<button>补录缺口</button>
+</form>
+<div class="tracks"><article><h2>补录预听（沿原录时码）</h2><p class="hint">只写缺口内的样点，其余样点与原录一致；可用原录的时码对照试听。</p><canvas width="720" height="115" id="repairWave" aria-label="补录波形"></canvas><audio controls id="repairAudio" disabled></audio></article><article><h2>见证与对拍</h2><h3>共同比例</h3><ul id="marks"></ul><p id="backupRange" class="hint"></p><h3>缺口结论</h3><ul id="repairGaps"></ul><h3>缺口前后都完好的见证段</h3><ul id="witnessSegments"></ul></article></div>
+</section>
 </main><script type="module" src="./ui/app.js"></script></body></html>

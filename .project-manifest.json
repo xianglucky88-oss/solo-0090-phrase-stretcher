@@ -7,6 +7,10 @@
       "path": "domain/blend.js"
     },
     {
+      "id": "corrections",
+      "path": "domain/corrections.js"
+    },
+    {
       "id": "correlation",
       "path": "domain/correlation.js"
     },
@@ -81,6 +85,10 @@
     {
       "id": "app",
       "path": "ui/app.js"
+    },
+    {
+      "id": "correction-panel",
+      "path": "ui/correction-panel.js"
     },
     {
       "id": "download",
@@ -210,6 +218,27 @@
         "pcm",
         "wav-read"
       ]
+    },
+    {
+      "id": "retake",
+      "name": "双路补录",
+      "entry": "ui/app.js",
+      "steps": [
+        "在原录两侧标出缺口并给出对拍标记",
+        "按相邻标记的时速差做对应并圈出缺口前后都完好的见证段",
+        "以一组共同比例补出缺口内样点并核对交件误差"
+      ],
+      "success": "缺口内补出样点、保留帧不动、两处接回满足最大相邻样值差",
+      "failure": "见证矛盾、见证成立但缺口无法确定、标记范围外不外推；只补能安全补的一侧",
+      "verification": "npm run demo",
+      "module_ids": [
+        "corrections",
+        "correction-panel",
+        "app",
+        "waveform",
+        "transport",
+        "session"
+      ]
     }
   ],
   "complexity": {
@@ -218,7 +247,8 @@
       "目标时长合成",
       "波形对齐",
       "接缝定位",
-      "WAV 交付"
+      "WAV 交付",
+      "双路补录"
     ]
   }
 }
